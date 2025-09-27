@@ -1,0 +1,47 @@
+body{
+    background-color: #000000;
+    justify-items: center;
+    color: #ffffff;
+}
+.title{
+    font-weight: bold;
+    font-size: 3rem;
+}
+img{
+    border-radius: 50%;
+    cursor: pointer;
+    width: 16rem;
+}
+button{
+    background-color: black;
+    color: aqua;
+    border: none;
+}
+.reset{
+    background-color: #ffffff;
+    padding: 0.5rem 1rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #000000;
+    justify-content: center;
+    display: flex;
+}
+.reset:hover{
+    background-color: blue;
+    color: #ffffff;
+    transform: scale(1.2);
+}
+.choice_img{
+    width: 5rem;
+}
+.score{
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+.result{
+    font-size: 2rem;
+}
+.choices img{
+    width: 100px;
+    margin: 10px;
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock_Paper_Scissor</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <h1 class="title"> Rock-Paper-Scissor</h1>
+    <div class="choices">
+        <button onclick="playGame('rock')"><img src="./img/rock.jpeg" alt=""></button>
+        <button onclick="playGame('paper')"><img src="./img/paper.jpeg" alt=""></button>
+        <button onclick="playGame('scissors')"><img src="./img/scissor.jpeg" alt=""></button>
+    </div>
+    <p class="score"></p>
+    <p class="result"></p>
+    <p class="choice"></p>
+    <button onclick="reset()" class="reset">Reset</button>
+
+    <script>
+        const scoreCard={
+            loses:0,
+            ties:0,
+            wins:0
+        }
+        let score=document.querySelector('.score');
+        score.innerHTML='Wins:${scoreCard.wins}, Loses:${scoreCard.loses}, Ties:${scoreCard.ties}'
+        let result_disp=document.querySelector('.result');
+        let choice=document.querySelector('.choice');
+        function playGame(playerMove){
+            let result=''
+            let computerChoice=function1();
+            console.log(computerChoice)
+            if(playerMove==='scissors'){
+                if (computerChoice==='scissors'){
+                    result='TIE'
+                    scoreCard.ties++
+                }
+                else if(computerChoice==='rock'){
+                    result='COMPUTER WON'
+                    scoreCard.loses++
+                }
+                else{
+                    result='YOU WON'
+                    scoreCard.wins++
+                }
+            }
+            else if(playerMove==='paper'){
+                if (computerChoice==='paper') {
+                    result='TIE'
+                    scoreCard.ties++
+                }
+                else if(computerChoice==='scissors'){
+                    result='COMPUTER WON'
+                    scoreCard.loses++
+                }
+                else{
+                    result='YOU WON'
+                    scoreCard.wins++
+                }
+            }
+            else{
+                if(computerChoice==='rock'){
+                    result='TIE'
+                    scoreCard.ties++
+                }
+                else if(computerChoice==='paper'){
+                    result='COMPUTER WON'
+                    scoreCard.loses++
+                }
+                else{
+                    result='YOU WON'
+                    scoreCard.wins++
+                }
+            };
+            
+            console.log(computerChoice)
+            console.log(result)
+            score.innerHTML=`Wins:${scoreCard.wins}, Loses:${scoreCard.loses}, Ties:${scoreCard.ties}`
+            result_disp.innerHTML=`Result is :${result}`
+            choice.innerHTML='You <img src="${playerMove}.jpeg" alt="" class="choice_img"> & Computer <img class="choice_img" src="${computerChoice}.jpeg" alt="">'
+        }
+
+        let function1=()=>{
+            randomNumber=Math.random()
+            if (randomNumber <= 1/3){
+            return 'rock'
+            }
+            else if(randomNumber <= 2/3){
+            return 'paper'
+            }
+            else{
+            return 'scissors'
+            }
+        }
+
+        function reset(){
+            scoreCard.loses=0;
+            scoreCard.ties=0;
+            scoreCard.wins=0;
+            score.innerHTML='Wins:${scoreCard.wins}, Loses:${scoreCard.loses}, Ties:${scoreCard.ties}'
+            choice.innerHTML=''
+            result.innerHTML=''
+        }
+    </script>
+</body>
+</html>
